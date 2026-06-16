@@ -1,0 +1,479 @@
+.checkoutLayout {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.leftCol {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @media (min-width: 1024px) {
+    width: 66.666%;
+  }
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #75777c;
+  margin-bottom: 8px;
+}
+
+.breadcrumbLink {
+  cursor: pointer;
+  &:hover {
+    color: #fb641b;
+  }
+}
+
+.breadcrumbActive {
+  color: #191c1e;
+  font-weight: 500;
+}
+
+.sectionBox {
+  background-color: #ffffff;
+  border: 1px solid #c5c6cc;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.sectionTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #191c1e;
+  margin: 0 0 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.colSpan2 {
+  @media (min-width: 768px) {
+    grid-column: span 2;
+  }
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #44474c;
+  margin-bottom: 4px;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 4px;
+  border: 1px solid #c5c6cc;
+  background-color: #ffffff;
+  color: #191c1e;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+
+  &:focus {
+    border-color: #002b68;
+  }
+}
+
+.inputError {
+  border-color: #ba1a1a;
+}
+
+.errorMessage {
+  font-size: 12px;
+  color: #ba1a1a;
+  margin-top: 4px;
+}
+
+.paymentBox {
+  border: 1px solid #c5c6cc;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.paymentHeader {
+  background-color: #f2f4f7;
+  padding: 16px;
+  border-bottom: 1px solid #c5c6cc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 4px solid #3399cc;
+}
+
+.paymentHeaderInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.paymentHeaderTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #191c1e;
+}
+
+.paymentHeaderTx {
+  font-size: 12px;
+  color: #44474c;
+}
+
+.paymentHeaderAmt {
+  font-size: 20px;
+  font-weight: 700;
+  color: #191c1e;
+}
+
+.paymentBody {
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+  }
+}
+
+.paymentSidebar {
+  width: 100%;
+  background-color: #f2f4f7;
+  border-bottom: 1px solid #c5c6cc;
+  padding: 12px;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  overflow-x: auto;
+
+  @media (min-width: 768px) {
+    width: 200px;
+    flex-direction: column;
+    border-bottom: none;
+    border-right: 1px solid #c5c6cc;
+    overflow-x: visible;
+  }
+}
+
+.methodBtn {
+  text-align: left;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: none;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: #44474c;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+
+  @media (min-width: 768px) {
+    width: 100%;
+  }
+
+  &.activeMethod {
+    background-color: #ffffff;
+    border-color: #c5c6cc;
+    color: #0e1a28;
+  }
+
+  &:hover:not(.activeMethod) {
+    background-color: #e0e3e6;
+  }
+}
+
+.paymentContent {
+  flex-grow: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+}
+
+.upiDetails {
+  width: 100%;
+  max-width: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.qrBox {
+  width: 180px;
+  height: 180px;
+  background-color: #e6e8eb;
+  border: 1px solid #c5c6cc;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orDivider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 8px 0;
+  color: #75777c;
+  font-size: 12px;
+}
+
+.orLine {
+  flex-grow: 1;
+  border: 0;
+  border-top: 1px solid #c5c6cc;
+}
+
+.rightCol {
+  width: 100%;
+  flex-shrink: 0;
+
+  @media (min-width: 1024px) {
+    width: 380px;
+    position: sticky;
+    top: 100px;
+  }
+}
+
+.summaryBox {
+  background-color: #ffffff;
+  border: 1px solid #c5c6cc;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.summaryTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #191c1e;
+  margin: 0 0 24px 0;
+}
+
+.summaryItems {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summaryItem {
+  display: flex;
+  gap: 16px;
+}
+
+.itemThumb {
+  width: 64px;
+  height: 64px;
+  background-color: #e6e8eb;
+  border-radius: 4px;
+  border: 1px solid #c5c6cc;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.itemText {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.itemTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0e1a28;
+}
+
+.itemMeta {
+  font-size: 12px;
+  color: #44474c;
+  margin-top: 2px;
+}
+
+.itemPrice {
+  font-size: 14px;
+  font-weight: 600;
+  color: #191c1e;
+}
+
+.summaryRows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #44474c;
+
+  &.total {
+    border-top: 1px solid #c5c6cc;
+    padding-top: 16px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #191c1e;
+  }
+}
+
+.totalVal {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fb641b;
+}
+
+.payBtn {
+  width: 100%;
+  height: 48px;
+  background-color: #fb641b;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+
+  &:hover {
+    background-color: #fd661d;
+  }
+}
+
+.secureLabel {
+  text-align: center;
+  font-size: 12px;
+  color: #75777c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+// Mock Payment Simulator Modal
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+.modalContent {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 32px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: center;
+}
+
+.modalLogo {
+  color: #3399cc;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #3399cc;
+  padding-bottom: 4px;
+  align-self: center;
+}
+
+.modalTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #191c1e;
+  margin: 0;
+}
+
+.modalDesc {
+  font-size: 14px;
+  color: #44474c;
+  line-height: 20px;
+}
+
+.modalBtnRow {
+  display: flex;
+  gap: 16px;
+}
+
+.successBtn {
+  flex-grow: 1;
+  height: 44px;
+  background-color: #2e7d32;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #1b5e20;
+  }
+}
+
+.failBtn {
+  flex-grow: 1;
+  height: 44px;
+  background-color: #d32f2f;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #c62828;
+  }
+}

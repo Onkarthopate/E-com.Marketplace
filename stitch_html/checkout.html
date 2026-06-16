@@ -1,0 +1,298 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>MarketPlace - Checkout</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#002b68",
+                        "secondary-container": "#fd661d",
+                        "on-tertiary-fixed-variant": "#004299",
+                        "surface-container-low": "#f2f4f7",
+                        "secondary-fixed": "#ffdbce",
+                        "inverse-surface": "#2d3133",
+                        "outline": "#75777c",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#3c4858",
+                        "on-background": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "background": "#f7f9fc",
+                        "tertiary": "#00173f",
+                        "surface": "#f7f9fc",
+                        "tertiary-fixed-dim": "#afc6ff",
+                        "outline-variant": "#c5c6cc",
+                        "surface-container": "#eceef1",
+                        "surface-bright": "#f7f9fc",
+                        "surface-container-highest": "#e0e3e6",
+                        "primary": "#0e1a28",
+                        "surface-dim": "#d8dadd",
+                        "on-secondary-fixed-variant": "#7f2b00",
+                        "primary-container": "#232f3e",
+                        "on-tertiary-container": "#5d92ff",
+                        "on-tertiary-fixed": "#001944",
+                        "inverse-primary": "#bbc7db",
+                        "secondary-fixed-dim": "#ffb599",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#101c2b",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#370e00",
+                        "tertiary-fixed": "#d9e2ff",
+                        "primary-fixed": "#d7e3f7",
+                        "surface-tint": "#535f70",
+                        "on-surface-variant": "#44474c",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#a73a00",
+                        "on-primary-container": "#8a97a9",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "surface-container-high": "#e6e8eb",
+                        "inverse-on-surface": "#eff1f4",
+                        "primary-fixed-dim": "#bbc7db",
+                        "on-secondary-container": "#571b00",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e0e3e6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-xs": "4px",
+                        "container-max": "1440px",
+                        "margin-desktop": "24px",
+                        "stack-xl": "48px",
+                        "gutter": "16px",
+                        "stack-lg": "24px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-lg": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .razorpay-border { border-left: 4px solid #3399cc; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full flex flex-col items-center bg-surface-container-lowest shadow-[0px_4px_12px_rgba(0,0,0,0.08)] shadow-sm dark:border-b dark:border-outline-variant full-width top-0 docked">
+<div class="w-full max-w-container-max mx-auto px-margin-desktop h-16 flex items-center justify-between">
+<div class="flex items-center gap-gutter">
+<a class="font-display-lg text-display-lg text-primary tracking-tight" href="#">MarketPlace</a>
+</div>
+<div class="flex items-center gap-stack-md text-primary">
+<span class="material-symbols-outlined text-outline">lock</span>
+<span class="font-title-md text-title-md text-on-surface-variant">Secure Checkout</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-desktop py-stack-xl">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-stack-xs mb-stack-lg font-label-md text-label-md text-outline">
+<a class="hover:text-primary transition-colors" href="#">Cart</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary font-bold">Checkout</span>
+</nav>
+<div class="flex flex-col lg:flex-row gap-stack-xl">
+<!-- Left Column: Forms -->
+<div class="w-full lg:w-2/3 flex flex-col gap-stack-lg">
+<!-- Shipping Address Section -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg">
+<h2 class="font-headline-md text-headline-md mb-stack-md flex items-center gap-stack-xs">
+<span class="material-symbols-outlined text-secondary">local_shipping</span>
+                        Shipping Address
+                    </h2>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs">Full Name</label>
+<input class="w-full h-11 px-stack-sm border border-outline-variant rounded focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-colors bg-surface-container-lowest font-body-md text-body-md" placeholder="John Doe" type="text">
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs">Phone Number</label>
+<input class="w-full h-11 px-stack-sm border border-outline-variant rounded focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-colors bg-surface-container-lowest font-body-md text-body-md" placeholder="+1 (555) 000-0000" type="tel">
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs">Address Line</label>
+<input class="w-full h-11 px-stack-sm border border-outline-variant rounded focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-colors bg-surface-container-lowest font-body-md text-body-md" placeholder="123 Main St, Apt 4B" type="text">
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs">City</label>
+<input class="w-full h-11 px-stack-sm border border-outline-variant rounded focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-colors bg-surface-container-lowest font-body-md text-body-md" placeholder="New York" type="text">
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs">State</label>
+<input class="w-full h-11 px-stack-sm border border-outline-variant rounded focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-colors bg-surface-container-lowest font-body-md text-body-md" placeholder="NY" type="text">
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs">Pincode / Zip</label>
+<input class="w-full h-11 px-stack-sm border border-outline-variant rounded focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-colors bg-surface-container-lowest font-body-md text-body-md" placeholder="10001" type="text">
+</div>
+</form>
+</section>
+<!-- Payment Interface (Razorpay Inspired) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+<div class="bg-surface-container-low p-stack-md border-b border-outline-variant flex justify-between items-center razorpay-border">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md">MarketPlace Payments</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Transaction ID: MP-10928374</span>
+</div>
+<div class="font-headline-md text-headline-md">
+                            $1,249.00
+                        </div>
+</div>
+<div class="flex flex-col md:flex-row h-full min-h-[300px]">
+<!-- Payment Methods Sidebar -->
+<div class="w-full md:w-1/3 bg-surface-container-low border-r border-outline-variant p-stack-sm flex flex-col gap-stack-xs">
+<button class="w-full text-left px-stack-md py-stack-sm rounded-lg bg-surface-container-lowest border border-outline-variant font-title-md text-title-md flex items-center gap-stack-sm text-primary">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+                                UPI
+                            </button>
+<button class="w-full text-left px-stack-md py-stack-sm rounded-lg hover:bg-surface-container-highest transition-colors font-title-md text-title-md flex items-center gap-stack-sm text-on-surface-variant">
+<span class="material-symbols-outlined">credit_card</span>
+                                Card
+                            </button>
+<button class="w-full text-left px-stack-md py-stack-sm rounded-lg hover:bg-surface-container-highest transition-colors font-title-md text-title-md flex items-center gap-stack-sm text-on-surface-variant">
+<span class="material-symbols-outlined">account_balance</span>
+                                Net Banking
+                            </button>
+<button class="w-full text-left px-stack-md py-stack-sm rounded-lg hover:bg-surface-container-highest transition-colors font-title-md text-title-md flex items-center gap-stack-sm text-on-surface-variant">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+                                Wallet
+                            </button>
+</div>
+<!-- Payment Method Details -->
+<div class="w-full md:w-2/3 p-stack-lg flex flex-col items-center justify-center bg-surface-container-lowest">
+<!-- UPI Content (Active) -->
+<div class="w-full max-w-[250px] flex flex-col items-center gap-stack-md text-center">
+<span class="font-title-md text-title-md">Scan QR to Pay</span>
+<div class="w-48 h-48 bg-surface-container-high border border-outline-variant rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-[64px] text-outline">qr_code_2</span>
+</div>
+<div class="w-full flex items-center gap-stack-sm my-stack-sm">
+<hr class="flex-grow border-outline-variant">
+<span class="font-label-md text-label-md text-outline">OR</span>
+<hr class="flex-grow border-outline-variant">
+</div>
+<div class="w-full relative">
+<input class="w-full h-11 px-stack-sm border border-outline-variant rounded focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-colors bg-surface-container-lowest font-body-md text-body-md" placeholder="Enter UPI ID (e.g. user@upi)" type="text">
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Order Summary -->
+<div class="w-full lg:w-1/3">
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg sticky top-[100px]">
+<h2 class="font-headline-md text-headline-md mb-stack-lg">Order Summary</h2>
+<!-- Items -->
+<div class="flex flex-col gap-stack-md mb-stack-lg">
+<div class="flex gap-stack-md">
+<div class="w-16 h-16 bg-surface-container-high rounded border border-outline-variant flex-shrink-0" data-alt="A small square product thumbnail showing a sleek modern laptop on a clean white background, studio lighting, top-down view, crisp details, conveying premium electronics within a corporate modern retail UI setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBIukDw00REMcflxDOo-KSX6-bx4eJTnw9yBXomhGmKrY3CMld3jFkEkrnxe0DpYMuACC5zMcpdOMg-xGs-3FzQnN7li2CiebdE2SOrHyFKXMDy9_GDrl7ccm-FmEHIUpXke69EnQZww_rtngUPTxePjEw6zuIQehE0TcyDM8I9uPqVNvfNcfGpi7YKFuD5699BYKc8uwwb9kg4GXkEBCrCsgIpxS3yUrr5aHBmFyH3tvRA8Tjr39ehrNsiXYqa4klHx_xhzd9YXlCd'); background-size: cover; background-position: center;"></div>
+<div class="flex flex-col flex-grow">
+<span class="font-title-md text-title-md text-primary">Pro Laptop 14"</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Space Gray, 512GB</span>
+<span class="font-label-md text-label-md text-outline">Qty: 1</span>
+</div>
+<span class="font-title-md text-title-md">$1,199.00</span>
+</div>
+<div class="flex gap-stack-md">
+<div class="w-16 h-16 bg-surface-container-high rounded border border-outline-variant flex-shrink-0" data-alt="A small square product thumbnail showing a modern wireless computer mouse on a clean white background, studio lighting, crisp details, conveying premium electronics accessories within a corporate modern retail UI setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBny9CB3o5rVXyOq7UX0CB9O94lwGOhc19UrQoNtT2RHnzcsS9-YQkOkQ4C0x5rtlrfgcmnvWjflsXMLZ-NAnjjAUQSCNzYiH4EFWZlUCcOdqEszV_2Z7TR6NAI3C7NZpeN86vxs9m-OBul_MesrOYNVZQXX_W2YvyvHSy_zrUwL8f0LKVh2ydFAZY1iVJFjkcVlBe5N8nvmcb6dPYz3QCgjWyhc-uJ0Nimq6FQjClKZ4jGRrCY1U2fKyhOjPjJ0bfsRJJ9QzKGk7uA'); background-size: cover; background-position: center;"></div>
+<div class="flex flex-col flex-grow">
+<span class="font-title-md text-title-md text-primary">Wireless Mouse</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Black</span>
+<span class="font-label-md text-label-md text-outline">Qty: 1</span>
+</div>
+<span class="font-title-md text-title-md">$50.00</span>
+</div>
+</div>
+<hr class="border-outline-variant mb-stack-md">
+<!-- Calculations -->
+<div class="flex flex-col gap-stack-sm mb-stack-lg">
+<div class="flex justify-between font-body-md text-body-md">
+<span class="text-on-surface-variant">Subtotal</span>
+<span>$1,249.00</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md">
+<span class="text-on-surface-variant">Shipping</span>
+<span class="text-green-600">Free</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md">
+<span class="text-on-surface-variant">Taxes</span>
+<span>Calculated at next step</span>
+</div>
+</div>
+<hr class="border-outline-variant mb-stack-md">
+<div class="flex justify-between items-center mb-stack-xl">
+<span class="font-title-lg text-title-lg">Total</span>
+<span class="font-headline-md text-headline-md">$1,249.00</span>
+</div>
+<button class="w-full h-12 bg-secondary text-on-secondary font-title-lg text-title-lg rounded-lg hover:bg-secondary-container transition-colors flex items-center justify-center gap-stack-sm shadow-[0px_4px_12px_rgba(0,0,0,0.08)]">
+<span class="material-symbols-outlined">lock</span>
+                        Pay Now
+                    </button>
+<p class="text-center font-label-md text-label-md text-outline mt-stack-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+                        Guaranteed safe &amp; secure checkout
+                    </p>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-xl px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto bg-primary-container text-on-primary-container full-width bottom-0 border-t border-outline-variant flat no shadows">
+<div class="col-span-1 md:col-span-4 mb-stack-md">
+<span class="font-headline-md text-headline-md text-on-primary-container">MarketPlace</span>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<a class="font-body-md text-body-md hover:opacity-100 hover:text-secondary-fixed transition-opacity opacity-80 text-on-primary-container" href="#">About Us</a>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<a class="font-body-md text-body-md hover:opacity-100 hover:text-secondary-fixed transition-opacity opacity-80 text-on-primary-container" href="#">Help Center</a>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<a class="font-body-md text-body-md hover:opacity-100 hover:text-secondary-fixed transition-opacity opacity-80 text-on-primary-container" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<a class="font-body-md text-body-md hover:opacity-100 hover:text-secondary-fixed transition-opacity opacity-80 text-on-primary-container" href="#">Terms of Service</a>
+</div>
+<div class="col-span-1 md:col-span-4 mt-stack-md pt-stack-md border-t border-surface-tint">
+<p class="font-label-md text-label-md opacity-80">© 2024 MarketPlace Inc. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

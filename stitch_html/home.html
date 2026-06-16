@@ -1,0 +1,321 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>MarketPlace - E-commerce Homepage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#002b68",
+                        "secondary-container": "#fd661d",
+                        "on-tertiary-fixed-variant": "#004299",
+                        "surface-container-low": "#f2f4f7",
+                        "secondary-fixed": "#ffdbce",
+                        "inverse-surface": "#2d3133",
+                        "outline": "#75777c",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#3c4858",
+                        "on-background": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "background": "#f7f9fc",
+                        "tertiary": "#00173f",
+                        "surface": "#f7f9fc",
+                        "tertiary-fixed-dim": "#afc6ff",
+                        "outline-variant": "#c5c6cc",
+                        "surface-container": "#eceef1",
+                        "surface-bright": "#f7f9fc",
+                        "surface-container-highest": "#e0e3e6",
+                        "primary": "#0e1a28",
+                        "surface-dim": "#d8dadd",
+                        "on-secondary-fixed-variant": "#7f2b00",
+                        "primary-container": "#232f3e",
+                        "on-tertiary-container": "#5d92ff",
+                        "on-tertiary-fixed": "#001944",
+                        "inverse-primary": "#bbc7db",
+                        "secondary-fixed-dim": "#ffb599",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#101c2b",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#370e00",
+                        "tertiary-fixed": "#d9e2ff",
+                        "primary-fixed": "#d7e3f7",
+                        "surface-tint": "#535f70",
+                        "on-surface-variant": "#44474c",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#a73a00",
+                        "on-primary-container": "#8a97a9",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "surface-container-high": "#e6e8eb",
+                        "inverse-on-surface": "#eff1f4",
+                        "primary-fixed-dim": "#bbc7db",
+                        "on-secondary-container": "#571b00",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e0e3e6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-xs": "4px",
+                        "container-max": "1440px",
+                        "margin-desktop": "24px",
+                        "stack-xl": "48px",
+                        "gutter": "16px",
+                        "stack-lg": "24px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-lg": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f7f9fc; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        
+        /* Hide scrollbar for category row */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-on-surface bg-background font-body-md antialiased flex flex-col min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 z-50 w-full flex flex-col items-center bg-surface-container-lowest shadow-[0px_4px_12px_rgba(0,0,0,0.08)] shadow-sm dark:border-b dark:border-outline-variant">
+<!-- Main Top Bar -->
+<div class="w-full max-w-container-max mx-auto px-margin-desktop py-stack-sm flex items-center justify-between gap-stack-lg">
+<!-- Logo -->
+<a class="font-display-lg text-display-lg text-primary dark:text-primary-fixed tracking-tight shrink-0" href="#">
+                MarketPlace
+            </a>
+<!-- Search Bar -->
+<div class="flex-grow max-w-2xl relative hidden md:block">
+<input class="w-full h-11 pl-4 pr-12 rounded bg-surface border border-outline-variant focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-colors text-body-lg font-body-lg placeholder-on-surface-variant" placeholder="Search for products, brands and more..." type="text">
+<button class="absolute right-0 top-0 h-11 w-12 flex items-center justify-center bg-primary text-on-primary rounded-r hover:bg-tertiary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-stack-md text-primary dark:text-primary-fixed">
+<a class="flex flex-col items-center hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="font-label-md text-label-md mt-1">Wishlist</span>
+</a>
+<a class="flex flex-col items-center hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200 relative" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute -top-1 -right-2 bg-secondary text-on-secondary rounded-full w-4 h-4 flex items-center justify-center text-[10px] font-bold">3</span>
+<span class="font-label-md text-label-md mt-1">Cart</span>
+</a>
+<a class="flex flex-col items-center hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md mt-1">Sign In</span>
+</a>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="w-full border-t border-surface-container-highest bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-desktop flex items-center justify-center space-x-8 overflow-x-auto no-scrollbar">
+<a class="py-3 font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200 whitespace-nowrap" href="#">Electronics</a>
+<a class="py-3 font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200 whitespace-nowrap" href="#">Fashion</a>
+<a class="py-3 font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200 whitespace-nowrap" href="#">Home &amp; Garden</a>
+<a class="py-3 font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200 whitespace-nowrap" href="#">Groceries</a>
+<a class="py-3 font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200 whitespace-nowrap" href="#">Sports</a>
+</div>
+</nav>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-4 md:px-margin-desktop py-stack-lg space-y-stack-xl">
+<!-- Hero Banner Slider -->
+<section class="relative w-full h-[400px] md:h-[500px] rounded-xl overflow-hidden bg-surface-container-high group">
+<img alt="Festival Sale Banner" class="w-full h-full object-cover" data-alt="A vibrant, high-energy promotional banner for a grand e-commerce festival sale. The scene features bright, warm lighting emphasizing dynamic, floating gift boxes and colorful confetti against a sleek, modern background. The mood is exciting and urgent, capturing the thrill of massive discounts. The aesthetic is clean, corporate modern, aligning perfectly with a premium retail shopping experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9GBAaiZnWGpsVFcXzN2wiokDKdQl40-rPXK4jDJKojqz8-Mr4s-snX8mScLwXUna9ffsLCh8bzkOTeP8NVgqla0squayAKgk6swRK0kEQwhmd7f-UO3FnLnlx7lIRHaTWv8lScoMZTFFG8GWP7kUZPcGZzJPrUFyaI66t5XgxOXIkvHw8d7TAETUAE7GFLh6fb738DWPZjK5xozB0FFNEAd65PfQ4hMgS6aWaKC4GDquWcNDTRX_Ou8iFwHGw3w-Vsx99zGpx85Ik">
+<div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent flex items-center">
+<div class="p-8 md:p-16 max-w-xl text-white">
+<h2 class="font-display-lg text-display-lg mb-4">Mega Festival Sale</h2>
+<p class="font-body-lg text-body-lg mb-8 opacity-90">Up to 70% off on top brands. Electronics, Fashion, Home, and more. Limited time offer.</p>
+<button class="bg-secondary-container text-white px-8 py-3 rounded font-title-md text-title-md hover:bg-secondary transition-colors shadow-sm">
+                        Shop Now
+                    </button>
+</div>
+</div>
+<!-- Slider Controls (Visual Only) -->
+<button class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/80 rounded-full flex items-center justify-center text-primary opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white shadow-sm">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/80 rounded-full flex items-center justify-center text-primary opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white shadow-sm">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<div class="absolute bottom-4 left-1/2 -translate-y-1/2 flex gap-2">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+<div class="w-2 h-2 rounded-full bg-white/50"></div>
+<div class="w-2 h-2 rounded-full bg-white/50"></div>
+</div>
+</section>
+<!-- Category Grid (Bento Style) -->
+<section>
+<h3 class="font-headline-md text-headline-md text-primary mb-stack-md">Shop by Category</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter h-[400px]">
+<!-- Large Category -->
+<div class="relative rounded-xl overflow-hidden group col-span-1 md:col-span-2 row-span-2 cursor-pointer bg-surface-container-highest">
+<img alt="Electronics" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A sleek, high-end electronics category image featuring modern laptops, smartphones, and smartwatches neatly arranged on a clean, light-mode surface. The lighting is crisp and even, highlighting metallic textures and screen reflections. The aesthetic is ultra-modern, minimalist, and premium, perfectly suited for a top-tier e-commerce platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATFMRRphh1Ln5x6-PeNP8nDM14BTnVFu8PEDFo1O_H99afzcjafCOCeZGSlkv5wiDhhMCb7sL7RKqlHS2pOucolf6ggl1wbsuts3kgOBX8Fyexl4wfjoxZ6vFcSbNRmIAnCFwJtPQFvIXKth4WYxnwdIKrLxMsi7a5Z43DSiqHDey3HZyVY_lFq66AIsm_DErRruLUwX8wJgHaNlaHh4_AWvo1Tr1buf5Qkfq6ApKWSIQMbCoSCdyUE7a2TpUbgr6cKDTel4W4u-Pk">
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
+<h4 class="font-title-lg text-title-lg text-white">Premium Electronics</h4>
+<p class="text-white/80 font-body-md mt-1">Laptops, Phones &amp; Wearables</p>
+</div>
+</div>
+<!-- Small Categories -->
+<div class="relative rounded-xl overflow-hidden group cursor-pointer bg-surface-container-highest">
+<img alt="Fashion" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A stylish fashion photography shot featuring folded, high-quality contemporary clothing items in neutral and pastel tones. The lighting is soft and flattering, creating a chic, aspirational mood. The composition is clean and magazine-like, representing a modern apparel catalog section." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZqcdmJjQ7ihcGPscriV1v1Ogk6KqZ8nsJmVZJrdR0UZmduRc5A15Oq4b2psCxyThwo-oIPoCn9_ztkHXAcbZIX_AJVACAdgFXl06bIku4b-LHn88aF_S6qdSiM-JwfVq_m57-SuMuU7y6DnWUqIqbyjVatvBCmIIfRWJiKGgmguxp01JlCBcg563VxggEzpeFOTz90zfbpVMuUAu3tgdRd64oe7w9e0ck1HVdqd4e5aypfvvxjscRbiOmk9h1EAgHOAEF-zdBTDXv">
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+<h4 class="font-title-md text-title-md text-white">Fashion Trends</h4>
+</div>
+</div>
+<div class="relative rounded-xl overflow-hidden group cursor-pointer bg-surface-container-highest">
+<img alt="Home Decor" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A bright, inviting modern living room setting showcasing stylish minimalist furniture and tasteful home decor accents. Natural sunlight filters in, creating a warm, cozy atmosphere. The scene emphasizes clean lines and high-quality materials, fitting for a premium home goods category." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2u1rqstiLYKknZG6XNwWI-eWvs3bk2FpBOOBoE8T4bniSsowyDMHBdg1q7Uaxui_GB9mkYFJUzPxkUgqJHMx_zv0VlgxFd_hHUqvfwTU8N9bMu2mvn7gZMeS4Etzt18QLRnQJNAtQWfOypJLdM4facguIiOY2dzrwdcW48xU92J-jTdUcTaHkG1KeUogapm7lqQd5OQyYqJXIDb3xp9Y3nXnfh7HbX8p7vTzD6YJiZEIqM2rY32A3s5AHDiGkelo18vMfGSYBy_-1">
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+<h4 class="font-title-md text-title-md text-white">Home &amp; Living</h4>
+</div>
+</div>
+<div class="relative rounded-xl overflow-hidden group col-span-1 md:col-span-2 cursor-pointer bg-surface-container-highest">
+<img alt="Sneakers" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A dynamic product shot of a pair of high-performance running sneakers seemingly floating against a stark, light gray background. The lighting is dramatic and precise, highlighting the texture of the fabric and the sole's grip. The overall mood is sporty, energetic, and clean." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQtrb674dYbofCvwgZp-qtYzp1ZIgStfiaeUlwp9QI4d-a578AsmGUKESMAdus2sb5vzNJbzeZR2HqPDq5OlekyKcxwOeRz0H7ssOt1d4GC84iCvOA-LeiNj1WNyw7TLFjPMoqrEdnt93W7LABJpYs1_MXhumB8bS6n8udCdbrxpvVSeO7_D1nAVmc4WKkY76NN-frI93SlvVkjEk-bh0BsG0ImCG5y2K-ySwUoBp0_Y56hHVu2AToiwWr59obauw6OcEzQiKNqos3">
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+<h4 class="font-title-md text-title-md text-white">Footwear Collection</h4>
+</div>
+</div>
+</div>
+</section>
+<!-- Best Sellers Row -->
+<section>
+<div class="flex justify-between items-end mb-stack-md">
+<h3 class="font-headline-md text-headline-md text-primary">Best Sellers</h3>
+<a class="font-body-md text-body-md text-tertiary-container hover:underline" href="#">View All</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-gutter">
+<!-- Product Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded group hover:border-tertiary hover:shadow-[0px_4px_12px_rgba(0,0,0,0.08)] transition-all flex flex-col h-full">
+<div class="relative aspect-square p-4 flex items-center justify-center bg-white border-b border-outline-variant">
+<span class="absolute top-2 left-2 bg-secondary text-white font-label-md text-label-md px-2 py-1 rounded-sm z-10">Sale</span>
+<button class="absolute top-2 right-2 text-outline hover:text-secondary transition-colors z-10">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<img alt="Wireless Headphones" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform" data-alt="A pair of sleek, premium over-ear wireless headphones resting on a clean, bright white surface. The studio lighting casts soft, realistic shadows, emphasizing the smooth matte finish and plush ear cushions. The image represents high-quality audio gear in a modern, professional e-commerce style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOpwJrgdRlRobCv9xT_yduwTDpzkpUmJlqCfdH4ntCqw9BAIyvsx-uJRoP27s-svy2GnIPiDELP-J6H9ZX6F-UoG-SSWkUnbhBAxRRK60MaEQdKHFJArc3O8y6rUgz2T51srNcGux0mk8CxUb4Ugyn65qlbele_hY_dyH1aE1TL9H65d-8CfDuQGx2CEoofw--2z50Mt1fZRVwM5ZjckujQJm7YRs8HgdIqbRNBe2DT7TYip7TB_k8FLsmYKuBeB-6HVAWgaeTnMhm">
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<h4 class="font-body-md text-body-md text-on-surface line-clamp-2 mb-2">Noise Cancelling Wireless Over-Ear Headphones</h4>
+<div class="flex items-center gap-1 mb-2">
+<div class="flex text-[#FFC107]">
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined text-[16px]">star_half</span>
+</div>
+<span class="font-label-md text-label-md text-outline">(124)</span>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<div class="font-title-md text-title-md text-primary">$199.99</div>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded group hover:border-tertiary hover:shadow-[0px_4px_12px_rgba(0,0,0,0.08)] transition-all flex flex-col h-full">
+<div class="relative aspect-square p-4 flex items-center justify-center bg-white border-b border-outline-variant">
+<button class="absolute top-2 right-2 text-outline hover:text-secondary transition-colors z-10">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<img alt="Smartwatch" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform" data-alt="A modern, minimalist smartwatch with a sleek black band and a crisp digital display showing the time. The watch is positioned against a clean, white background under bright, even studio lighting. It perfectly captures a premium, tech-focused aesthetic suitable for a high-end online store." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPYYoobglvSw6UVJFWUYTI0NiFV8_EtrpT5Vc78h731dkrmTidAxe9wmMpyBxQcu1o57uJCsTz8FE2kE0rRCrWVclJRwVY5MnzxnCCgEdie2xbPxwU8Ip2f1nh0pWfqLv4wAkCYrDL0R9nNeSsIp_8C67t6zmxn74AW_nbUfDSJrgmNxifhWPHKkC8KViSI5Kf0K518cvUjpiZi108w15XCFFyFPt4nyG2vvWX7Uct4T-dgL2mukLyrrd4yYT_mXbzKD5j96uE9Bo0">
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<h4 class="font-body-md text-body-md text-on-surface line-clamp-2 mb-2">Advanced Fitness Tracker Smartwatch Series 7</h4>
+<div class="flex items-center gap-1 mb-2">
+<div class="flex text-[#FFC107]">
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+<span class="material-symbols-outlined icon-fill text-[16px]">star</span>
+</div>
+<span class="font-label-md text-label-md text-outline">(89)</span>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<div class="font-title-md text-title-md text-primary">$249.00</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="mt-auto w-full border-t border-outline-variant bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary font-body-md text-body-md">
+<div class="w-full py-stack-xl px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+<div class="space-y-4">
+<div class="font-headline-md text-headline-md text-on-primary-container dark:text-on-primary">
+                    MarketPlace
+                </div>
+<p class="text-on-primary-container dark:text-on-primary-container opacity-80 max-w-xs">
+                    Your one-stop destination for premium products, unbeatable deals, and seamless shopping experience.
+                </p>
+</div>
+<div>
+<h4 class="font-title-md text-title-md mb-4 text-white">Company</h4>
+<ul class="space-y-2">
+<li><a class="text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">About Us</a></li>
+<li><a class="text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">Careers</a></li>
+<li><a class="text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">Press</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-title-md text-title-md mb-4 text-white">Support</h4>
+<ul class="space-y-2">
+<li><a class="text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">Help Center</a></li>
+<li><a class="text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">Returns</a></li>
+<li><a class="text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-title-md text-title-md mb-4 text-white">Legal</h4>
+<ul class="space-y-2">
+<li><a class="text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">Privacy Policy</a></li>
+<li><a class="text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-white/10 py-6 text-center">
+<p class="text-on-primary-container dark:text-on-primary-container opacity-80 font-label-md text-label-md">
+                © 2024 MarketPlace Inc. All rights reserved.
+            </p>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Add Product - Admin Panel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#002b68",
+                      "secondary-container": "#fd661d",
+                      "on-tertiary-fixed-variant": "#004299",
+                      "surface-container-low": "#f2f4f7",
+                      "secondary-fixed": "#ffdbce",
+                      "inverse-surface": "#2d3133",
+                      "outline": "#75777c",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#3c4858",
+                      "on-background": "#191c1e",
+                      "on-error-container": "#93000a",
+                      "background": "#f7f9fc",
+                      "tertiary": "#00173f",
+                      "surface": "#f7f9fc",
+                      "tertiary-fixed-dim": "#afc6ff",
+                      "outline-variant": "#c5c6cc",
+                      "surface-container": "#eceef1",
+                      "surface-bright": "#f7f9fc",
+                      "surface-container-highest": "#e0e3e6",
+                      "primary": "#0e1a28",
+                      "surface-dim": "#d8dadd",
+                      "on-secondary-fixed-variant": "#7f2b00",
+                      "primary-container": "#232f3e",
+                      "on-tertiary-container": "#5d92ff",
+                      "on-tertiary-fixed": "#001944",
+                      "inverse-primary": "#bbc7db",
+                      "secondary-fixed-dim": "#ffb599",
+                      "on-error": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed": "#101c2b",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed": "#370e00",
+                      "tertiary-fixed": "#d9e2ff",
+                      "primary-fixed": "#d7e3f7",
+                      "surface-tint": "#535f70",
+                      "on-surface-variant": "#44474c",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#a73a00",
+                      "on-primary-container": "#8a97a9",
+                      "on-secondary": "#ffffff",
+                      "on-surface": "#191c1e",
+                      "surface-container-high": "#e6e8eb",
+                      "inverse-on-surface": "#eff1f4",
+                      "primary-fixed-dim": "#bbc7db",
+                      "on-secondary-container": "#571b00",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-variant": "#e0e3e6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "stack-xs": "4px",
+                      "container-max": "1440px",
+                      "margin-desktop": "24px",
+                      "stack-xl": "48px",
+                      "gutter": "16px",
+                      "stack-lg": "24px",
+                      "stack-md": "16px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "title-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "title-md": ["Inter"]
+              },
+              "fontSize": {
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-lg": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- SideNavBar (from JSON) -->
+<aside class="bg-surface-container-low dark:bg-surface-container text-tertiary dark:text-tertiary-fixed-dim h-screen w-64 fixed left-0 top-0 border-r border-outline-variant dark:border-outline flex flex-col p-stack-md z-40 hidden md:flex">
+<!-- Brand Header -->
+<div class="mb-stack-xl flex items-center gap-stack-sm px-stack-sm pt-stack-sm">
+<span class="material-symbols-outlined icon-fill text-[32px] text-primary">storefront</span>
+<div>
+<h1 class="font-title-lg text-title-lg text-primary dark:text-primary-fixed">Admin Panel</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Marketplace Manager</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 space-y-stack-sm">
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant dark:text-outline hover:bg-surface-container-highest transition-all group rounded-lg" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<!-- ACTIVE STATE -->
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm bg-tertiary-container dark:bg-tertiary text-on-tertiary-container dark:text-on-tertiary rounded-lg translate-x-1 duration-150 group" href="#">
+<span class="material-symbols-outlined icon-fill">inventory_2</span>
+<span class="font-label-lg text-label-lg">Products</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant dark:text-outline hover:bg-surface-container-highest transition-all group rounded-lg" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">shopping_bag</span>
+<span class="font-label-lg text-label-lg">Orders</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant dark:text-outline hover:bg-surface-container-highest transition-all group rounded-lg" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">group</span>
+<span class="font-label-lg text-label-lg">Users</span>
+</a>
+</nav>
+<!-- Footer / CTA -->
+<div class="mt-auto pt-stack-lg border-t border-outline-variant">
+<button class="w-full flex items-center justify-center gap-stack-sm py-stack-sm border border-outline-variant rounded-lg text-primary hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span class="font-label-lg text-label-lg">Export Report</span>
+</button>
+<div class="mt-stack-md flex items-center gap-stack-sm px-stack-sm">
+<img alt="Admin Profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A small circular profile picture of a professional male administrator wearing a crisp white shirt, set against a neutral grey background. The lighting is soft and studio-quality, emphasizing a modern corporate aesthetic suitable for an admin panel dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf4Qoo7k_ocdV8xRf8fh9rat-fS-IA0PiTpNcDN2cxhsZ5xynkCcV2ewFtyIJlhGRhIvUPl5t8E5rh8FOIktw5aAlFasdd487A7Uf0F3TSAlh9GjrXW8ew720rm-qN1vars78S0OXfL-g5LAYHM1f2n5Y34dO6kblODwa-qyt3PFIkDx1-hEMmbv8_Trgrdwxrj926OQLBJMFqQr48D3N1jZ3aozJ8TY7aIP4uHZ2FQQHJkJKIWAnSRGhYkbFVas4FNuJjAXfM-t5d">
+<div>
+<p class="font-label-md text-label-md text-on-surface">Admin User</p>
+<p class="font-label-md text-label-md text-on-surface-variant text-[10px]">Manager</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 bg-surface min-h-screen pb-stack-xl">
+<!-- TopAppBar (Mobile Only - Simplified for Admin context) -->
+<header class="md:hidden sticky top-0 z-50 w-full bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between px-margin-desktop h-16">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary">storefront</span>
+<span class="font-title-lg text-title-lg text-primary tracking-tight">Admin Panel</span>
+</div>
+<button class="text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Page Content Canvas -->
+<div class="max-w-container-max mx-auto px-margin-desktop pt-stack-xl">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-stack-md mb-stack-lg">
+<div>
+<div class="flex items-center gap-stack-xs text-on-surface-variant mb-stack-xs">
+<span class="font-label-md text-label-md hover:text-primary cursor-pointer">Products</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-label-md text-label-md text-primary">Add New Product</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Add New Product</h2>
+</div>
+<div class="flex gap-stack-sm">
+<button class="px-6 py-3 border border-tertiary text-tertiary font-label-lg text-label-lg rounded-lg hover:bg-surface-container-low transition-colors">
+                        Save Draft
+                    </button>
+<button class="px-6 py-3 bg-secondary text-on-secondary font-label-lg text-label-lg rounded-lg hover:bg-secondary-container hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">publish</span>
+                        Publish Product
+                    </button>
+</div>
+</div>
+<!-- Form Grid Layout (Bento-style approach) -->
+<form class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Information Column -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- Basic Info Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg shadow-[0px_4px_12px_rgba(0,0,0,0.02)]">
+<h3 class="font-title-md text-title-md text-primary border-b border-outline-variant pb-stack-sm mb-stack-md">Basic Information</h3>
+<div class="space-y-stack-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs" for="product_name">Product Name *</label>
+<input class="w-full h-11 px-stack-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-body-lg font-body-lg text-on-surface focus:border-tertiary focus:ring-1 focus:ring-tertiary outline-none transition-all" id="product_name" placeholder="Enter product title..." type="text">
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs" for="product_description">Description</label>
+<textarea class="w-full p-stack-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface focus:border-tertiary focus:ring-1 focus:ring-tertiary outline-none transition-all resize-none" id="product_description" placeholder="Detailed product description..." rows="4"></textarea>
+</div>
+</div>
+</section>
+<!-- Media / Images Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg shadow-[0px_4px_12px_rgba(0,0,0,0.02)]">
+<div class="flex items-center justify-between border-b border-outline-variant pb-stack-sm mb-stack-md">
+<h3 class="font-title-md text-title-md text-primary">Media</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">Max 5 images</span>
+</div>
+<!-- Drag & Drop Area -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col items-center justify-center py-stack-xl cursor-pointer">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm mb-stack-sm">
+<span class="material-symbols-outlined text-tertiary icon-fill">cloud_upload</span>
+</div>
+<p class="font-title-md text-title-md text-primary mb-1">Click or drag images to upload</p>
+<p class="font-body-md text-body-md text-on-surface-variant">SVG, PNG, JPG or GIF (max. 5MB)</p>
+</div>
+<!-- Image Preview Grid -->
+<div class="grid grid-cols-5 gap-stack-sm mt-stack-md hidden">
+<!-- Previews would populate here dynamically -->
+</div>
+</section>
+<!-- Variants (Color/Size) Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg shadow-[0px_4px_12px_rgba(0,0,0,0.02)]">
+<div class="flex items-center justify-between border-b border-outline-variant pb-stack-sm mb-stack-md">
+<h3 class="font-title-md text-title-md text-primary">Variants &amp; Options</h3>
+<button class="text-tertiary hover:text-primary font-label-md text-label-md flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span> Add Option
+                            </button>
+</div>
+<div class="space-y-stack-md">
+<!-- Color Option Row -->
+<div class="flex gap-stack-sm items-start">
+<div class="w-1/3">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs">Option Name</label>
+<input class="w-full h-11 px-stack-sm bg-surface-container-low border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface-variant cursor-not-allowed" readonly="" type="text" value="Color">
+</div>
+<div class="w-2/3">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs">Values (comma separated)</label>
+<input class="w-full h-11 px-stack-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface focus:border-tertiary focus:ring-1 focus:ring-tertiary outline-none transition-all" placeholder="e.g. Red, Blue, Green" type="text">
+</div>
+<button class="mt-7 p-2 text-outline hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<!-- Size Option Row -->
+<div class="flex gap-stack-sm items-start">
+<div class="w-1/3">
+<input class="w-full h-11 px-stack-sm bg-surface-container-low border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface-variant cursor-not-allowed" readonly="" type="text" value="Size">
+</div>
+<div class="w-2/3">
+<input class="w-full h-11 px-stack-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface focus:border-tertiary focus:ring-1 focus:ring-tertiary outline-none transition-all" placeholder="e.g. S, M, L, XL" type="text">
+</div>
+<button class="mt-2 p-2 text-outline hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Secondary Information Column (Sidebar style) -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- Pricing Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg shadow-[0px_4px_12px_rgba(0,0,0,0.02)]">
+<h3 class="font-title-md text-title-md text-primary border-b border-outline-variant pb-stack-sm mb-stack-md">Pricing</h3>
+<div class="space-y-stack-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs" for="base_price">Base Price *</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-body-lg">$</span>
+<input class="w-full h-11 pl-8 pr-stack-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-body-lg font-body-lg text-on-surface focus:border-tertiary focus:ring-1 focus:ring-tertiary outline-none transition-all" id="base_price" placeholder="0.00" type="number">
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs" for="discount_price">Discounted Price</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-body-lg">$</span>
+<input class="w-full h-11 pl-8 pr-stack-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-body-lg font-body-lg text-on-surface focus:border-tertiary focus:ring-1 focus:ring-tertiary outline-none transition-all" id="discount_price" placeholder="0.00" type="number">
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Leave empty if no discount applied.</p>
+</div>
+</div>
+</section>
+<!-- Organization / Taxonomy Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg shadow-[0px_4px_12px_rgba(0,0,0,0.02)]">
+<h3 class="font-title-md text-title-md text-primary border-b border-outline-variant pb-stack-sm mb-stack-md">Organization</h3>
+<div class="space-y-stack-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs" for="category">Category *</label>
+<div class="relative">
+<select class="w-full h-11 px-stack-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface appearance-none focus:border-tertiary focus:ring-1 focus:ring-tertiary outline-none transition-all cursor-pointer" id="category">
+<option disabled="" selected="" value="">Select category...</option>
+<option value="electronics">Electronics</option>
+<option value="fashion">Fashion</option>
+<option value="home">Home &amp; Garden</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs" for="subcategory">Subcategory</label>
+<div class="relative">
+<select class="w-full h-11 px-stack-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface appearance-none focus:border-tertiary focus:ring-1 focus:ring-tertiary outline-none transition-all cursor-pointer" id="subcategory">
+<option disabled="" selected="" value="">Select subcategory...</option>
+<!-- Options would dynamically populate based on category -->
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Inventory Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg shadow-[0px_4px_12px_rgba(0,0,0,0.02)]">
+<h3 class="font-title-md text-title-md text-primary border-b border-outline-variant pb-stack-sm mb-stack-md">Inventory</h3>
+<div class="space-y-stack-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs" for="sku">SKU (Stock Keeping Unit)</label>
+<input class="w-full h-11 px-stack-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface focus:border-tertiary focus:ring-1 focus:ring-tertiary outline-none transition-all" id="sku" placeholder="e.g. EL-LAP-001" type="text">
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs" for="stock_count">Available Stock Count *</label>
+<input class="w-full h-11 px-stack-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-body-lg font-body-lg text-on-surface focus:border-tertiary focus:ring-1 focus:ring-tertiary outline-none transition-all" id="stock_count" placeholder="0" type="number">
+</div>
+<label class="flex items-center gap-stack-sm cursor-pointer mt-stack-sm">
+<input class="w-4 h-4 rounded border-outline-variant text-tertiary focus:ring-tertiary" type="checkbox">
+<span class="font-body-md text-body-md text-on-surface">Continue selling when out of stock</span>
+</label>
+</div>
+</section>
+</div>
+</form>
+</div>
+</main>
+</body></html>

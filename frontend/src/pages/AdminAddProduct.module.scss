@@ -1,0 +1,256 @@
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px;
+  min-height: calc(100vh - 120px);
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #75777c;
+}
+
+.breadcrumbLink {
+  cursor: pointer;
+  &:hover {
+    color: #fb641b;
+  }
+}
+
+.breadcrumbActive {
+  color: #191c1e;
+  font-weight: 500;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0e1a28;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.actionsGroup {
+  display: flex;
+  gap: 12px;
+
+  @media (max-width: 480px) {
+    width: 100%;
+    button {
+      flex: 1;
+    }
+  }
+}
+
+.cancelBtn {
+  height: 48px;
+  padding: 0 24px;
+  border: 1px solid #0e1a28;
+  color: #0e1a28;
+  background-color: transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #f2f4f7;
+  }
+}
+
+.publishBtn {
+  height: 48px;
+  padding: 0 24px;
+  background-color: #fb641b; // secondary orange
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #e05310;
+  }
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cardSection {
+  background-color: #ffffff;
+  border: 1px solid #c5c6cc;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0e1a28;
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eceef1;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #44474c;
+}
+
+.input {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #c5c6cc;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #191c1e;
+  background-color: #ffffff;
+
+  &:focus {
+    outline: none;
+    border-color: #002b68;
+  }
+}
+
+.textarea {
+  padding: 12px;
+  border: 1px solid #c5c6cc;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #191c1e;
+  background-color: #ffffff;
+  resize: vertical;
+
+  &:focus {
+    outline: none;
+    border-color: #002b68;
+  }
+}
+
+.inputPrefix {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.prefixText {
+  position: absolute;
+  left: 12px;
+  color: #75777c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.prefixedInput {
+  width: 100%;
+  padding-left: 28px !important;
+}
+
+.variantRow {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.deleteVariantBtn {
+  height: 44px;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c5c6cc;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #75777c;
+  cursor: pointer;
+
+  &:hover {
+    color: #ba1a1a;
+    background-color: #ffdad6;
+    border-color: #ba1a1a;
+  }
+}
+
+.addOptionBtn {
+  background: none;
+  border: none;
+  color: #002b68;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  align-self: flex-start;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.helperText {
+  font-size: 11px;
+  color: #75777c;
+  margin: 2px 0 0 0;
+}
+
+.errorText {
+  font-size: 12px;
+  color: #ba1a1a;
+  margin-top: 4px;
+}

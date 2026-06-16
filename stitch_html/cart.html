@@ -1,0 +1,257 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Shopping Cart - MarketPlace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#002b68",
+                      "secondary-container": "#fd661d",
+                      "on-tertiary-fixed-variant": "#004299",
+                      "surface-container-low": "#f2f4f7",
+                      "secondary-fixed": "#ffdbce",
+                      "inverse-surface": "#2d3133",
+                      "outline": "#75777c",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#3c4858",
+                      "on-background": "#191c1e",
+                      "on-error-container": "#93000a",
+                      "background": "#f7f9fc",
+                      "tertiary": "#00173f",
+                      "surface": "#f7f9fc",
+                      "tertiary-fixed-dim": "#afc6ff",
+                      "outline-variant": "#c5c6cc",
+                      "surface-container": "#eceef1",
+                      "surface-bright": "#f7f9fc",
+                      "surface-container-highest": "#e0e3e6",
+                      "primary": "#0e1a28",
+                      "surface-dim": "#d8dadd",
+                      "on-secondary-fixed-variant": "#7f2b00",
+                      "primary-container": "#232f3e",
+                      "on-tertiary-container": "#5d92ff",
+                      "on-tertiary-fixed": "#001944",
+                      "inverse-primary": "#bbc7db",
+                      "secondary-fixed-dim": "#ffb599",
+                      "on-error": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed": "#101c2b",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed": "#370e00",
+                      "tertiary-fixed": "#d9e2ff",
+                      "primary-fixed": "#d7e3f7",
+                      "surface-tint": "#535f70",
+                      "on-surface-variant": "#44474c",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#a73a00",
+                      "on-primary-container": "#8a97a9",
+                      "on-secondary": "#ffffff",
+                      "on-surface": "#191c1e",
+                      "surface-container-high": "#e6e8eb",
+                      "inverse-on-surface": "#eff1f4",
+                      "primary-fixed-dim": "#bbc7db",
+                      "on-secondary-container": "#571b00",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-variant": "#e0e3e6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "stack-xs": "4px",
+                      "container-max": "1440px",
+                      "margin-desktop": "24px",
+                      "stack-xl": "48px",
+                      "gutter": "16px",
+                      "stack-lg": "24px",
+                      "stack-md": "16px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "title-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "title-md": ["Inter"]
+              },
+              "fontSize": {
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-lg": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full flex flex-col items-center bg-surface-container-lowest shadow-sm dark:border-b dark:border-outline-variant shadow-[0px_4px_12px_rgba(0,0,0,0.08)]">
+<div class="w-full max-w-container-max px-margin-desktop py-stack-md flex items-center justify-between">
+<div class="font-display-lg text-display-lg text-primary dark:text-primary-fixed tracking-tight">
+                MarketPlace
+            </div>
+<nav class="hidden md:flex items-center gap-stack-lg">
+<a class="font-medium text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Electronics</a>
+<a class="font-medium text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Fashion</a>
+<a class="font-medium text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Home &amp; Garden</a>
+<a class="font-medium text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Groceries</a>
+<a class="font-medium text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Sports</a>
+</nav>
+<div class="flex items-center gap-stack-md text-primary dark:text-primary-fixed">
+<button aria-label="favorite" class="hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200 flex items-center justify-center p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button aria-label="shopping_cart" class="text-secondary dark:text-secondary-fixed-dim font-bold border-b-2 border-secondary flex items-center justify-center p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button aria-label="person" class="hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200 flex items-center justify-center p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-desktop py-stack-xl flex flex-col lg:flex-row gap-stack-lg">
+<!-- Left Column: Cart Items -->
+<div class="flex-1 flex flex-col gap-stack-md">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-stack-sm">Shopping Cart</h1>
+<!-- Cart Item 1 -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-stack-md flex flex-col sm:flex-row gap-stack-md relative group hover:shadow-[0px_4px_12px_rgba(0,0,0,0.08)] transition-shadow duration-200">
+<div class="w-full sm:w-48 h-48 sm:h-auto shrink-0 bg-surface-container-low rounded bg-cover bg-center" data-alt="A pair of premium over-ear headphones in sleek matte black, resting on a clean white surface. Soft studio lighting highlights the plush ear cushions and metallic headband details. The aesthetic is modern, minimalist, and high-tech, perfect for a modern e-commerce product display." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCg6YRj1kICHJHrKUrV6DlkD-mxaUr9i08JqHhiHvYROiQZ7P4cPyfZvdv-DC-UxWYmuarx7ZQiRX29PvZZG-08mwq1bvM481sKNskou9E-Zxnt3IKzOddc1G-ZwHuvMwb1Ktz9vcm_ML7AOtlKa5-RZvs_bJKax5-Z-bJmhIHeZsdcbvIKjG8ewUN9lvj-fvxy7UyZpGbFSBIfp4DS-5q8jRSPCL_fz05UchTXQyMMLp6PJSwSmbj9NMTZLo76sXHJ-MEJ0hU-hA_g');"></div>
+<div class="flex-1 flex flex-col justify-between py-stack-xs">
+<div>
+<div class="flex justify-between items-start">
+<h2 class="font-title-lg text-title-lg text-on-surface line-clamp-2">Sony WH-1000XM5 Wireless Noise Canceling Headphones</h2>
+<p class="font-headline-md text-headline-md text-on-surface ml-stack-sm font-bold">$348.00</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-stack-xs">Color: Midnight Blue</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Style: Over-Ear</p>
+<p class="font-label-md text-label-md text-secondary mt-stack-xs">In Stock</p>
+</div>
+<div class="flex items-center justify-between mt-stack-md pt-stack-md border-t border-surface-container-high">
+<div class="flex items-center border border-outline-variant rounded-DEFAULT overflow-hidden">
+<button class="px-3 py-1 bg-surface-container-lowest hover:bg-surface-container-low text-on-surface-variant border-r border-outline-variant font-bold transition-colors">-</button>
+<span class="px-4 py-1 font-body-md text-body-md font-medium">1</span>
+<button class="px-3 py-1 bg-surface-container-lowest hover:bg-surface-container-low text-on-surface-variant border-l border-outline-variant font-bold transition-colors">+</button>
+</div>
+<div class="flex gap-stack-md">
+<button class="font-label-md text-label-md text-tertiary hover:text-secondary transition-colors uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">bookmark_add</span> Save for later
+                            </button>
+<button class="font-label-md text-label-md text-error hover:text-on-error-container transition-colors uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">delete</span> Remove
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Cart Item 2 -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-stack-md flex flex-col sm:flex-row gap-stack-md relative group hover:shadow-[0px_4px_12px_rgba(0,0,0,0.08)] transition-shadow duration-200">
+<div class="w-full sm:w-48 h-48 sm:h-auto shrink-0 bg-surface-container-low rounded bg-cover bg-center" data-alt="A striking pair of bright red athletic running shoes with crisp white soles, positioned dynamically against a neutral background. The lighting is sharp, emphasizing the breathable mesh texture and dynamic curves of the shoe design. The image feels energetic and premium, aligned with modern sports retail aesthetics." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrN5G8zomEd1SJKt0wVV1TWIArgnGLaWv0cCYnDP0dMYhuwIeCSM2b4X5KfwnYeb2fv84zJs7lN9OeQZhz_XstBfjfF0MVlm-V76mLa0ZWIv_jsA4LCrk2OLPE1K5i0O1sRo34iyuJmHXpFMdxdYXaegH7lN-CNlAPYy2fpl-RKWXVv7U8xxqNkKLFSStPak0L7Wl_uZDRpHWPQEBrtHJ4PWk0n8hEiW1guUBYHy0l9eJuG9IW1QbNOqZbtAp75OtEMQvIllDaT-NF');"></div>
+<div class="flex-1 flex flex-col justify-between py-stack-xs">
+<div>
+<div class="flex justify-between items-start">
+<h2 class="font-title-lg text-title-lg text-on-surface line-clamp-2">Nike Air Zoom Pegasus 39 Men's Road Running Shoes</h2>
+<p class="font-headline-md text-headline-md text-on-surface ml-stack-sm font-bold">$120.00</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-stack-xs">Color: Siren Red/White</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Size: 10.5</p>
+<p class="font-label-md text-label-md text-secondary mt-stack-xs">Only 3 left in stock - order soon.</p>
+</div>
+<div class="flex items-center justify-between mt-stack-md pt-stack-md border-t border-surface-container-high">
+<div class="flex items-center border border-outline-variant rounded-DEFAULT overflow-hidden">
+<button class="px-3 py-1 bg-surface-container-lowest hover:bg-surface-container-low text-on-surface-variant border-r border-outline-variant font-bold transition-colors">-</button>
+<span class="px-4 py-1 font-body-md text-body-md font-medium">1</span>
+<button class="px-3 py-1 bg-surface-container-lowest hover:bg-surface-container-low text-on-surface-variant border-l border-outline-variant font-bold transition-colors">+</button>
+</div>
+<div class="flex gap-stack-md">
+<button class="font-label-md text-label-md text-tertiary hover:text-secondary transition-colors uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">bookmark_add</span> Save for later
+                            </button>
+<button class="font-label-md text-label-md text-error hover:text-on-error-container transition-colors uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">delete</span> Remove
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-stack-md text-right">
+<a class="font-body-md text-body-md text-tertiary hover:text-secondary transition-colors" href="#">Continue Shopping</a>
+</div>
+</div>
+<!-- Right Column: Order Summary -->
+<div class="w-full lg:w-[380px] shrink-0">
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant p-stack-lg sticky top-[100px]">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-stack-md border-b border-surface-container-high pb-stack-sm">Order Summary</h2>
+<div class="flex flex-col gap-stack-sm mb-stack-lg">
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Items (2):</span>
+<span>$468.00</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Delivery Fee:</span>
+<span class="text-secondary font-medium">Free</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Discount:</span>
+<span class="text-tertiary">-$20.00</span>
+</div>
+</div>
+<div class="flex justify-between font-headline-md text-headline-md text-on-surface border-t border-surface-container-high pt-stack-md mb-stack-lg">
+<span>Order Total:</span>
+<span class="font-bold text-secondary">$448.00</span>
+</div>
+<button class="w-full bg-secondary hover:bg-[#8a3000] text-on-secondary font-title-md text-title-md py-3 rounded-lg transition-colors flex items-center justify-center gap-2 mb-stack-sm">
+<span class="material-symbols-outlined">lock</span> Checkout Securely
+                </button>
+<p class="font-label-md text-label-md text-center text-on-surface-variant opacity-80 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified_user</span> Secure transaction via SSL
+                </p>
+<!-- Promo Code -->
+<div class="mt-stack-xl border-t border-surface-container-high pt-stack-md">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-stack-xs" for="promo">Gift Card or Promo Code</label>
+<div class="flex gap-2">
+<input class="flex-1 border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md focus:border-tertiary focus:ring-1 focus:ring-tertiary outline-none transition-colors" id="promo" placeholder="Enter code" type="text">
+<button class="px-4 py-2 border border-tertiary text-tertiary rounded-DEFAULT font-label-md text-label-md hover:bg-tertiary-fixed transition-colors">Apply</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-xl px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto bg-primary-container dark:bg-primary border-t border-outline-variant full-width bottom-0">
+<div class="col-span-1 md:col-span-4 mb-stack-lg">
+<span class="font-headline-md text-headline-md text-on-primary-container dark:text-on-primary">MarketPlace</span>
+</div>
+<a class="font-body-md text-body-md text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">About Us</a>
+<a class="font-body-md text-body-md text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">Help Center</a>
+<a class="font-body-md text-body-md text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">Terms of Service</a>
+<div class="col-span-1 md:col-span-4 mt-stack-lg pt-stack-md border-t border-surface-tint font-label-md text-label-md text-on-primary-container opacity-80">
+            © 2024 MarketPlace Inc. All rights reserved.
+        </div>
+</footer>
+</body></html>

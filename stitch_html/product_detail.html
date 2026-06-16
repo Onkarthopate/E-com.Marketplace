@@ -1,0 +1,318 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Product Details - MarketPlace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#002b68",
+                      "secondary-container": "#fd661d",
+                      "on-tertiary-fixed-variant": "#004299",
+                      "surface-container-low": "#f2f4f7",
+                      "secondary-fixed": "#ffdbce",
+                      "inverse-surface": "#2d3133",
+                      "outline": "#75777c",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#3c4858",
+                      "on-background": "#191c1e",
+                      "on-error-container": "#93000a",
+                      "background": "#f7f9fc",
+                      "tertiary": "#00173f",
+                      "surface": "#f7f9fc",
+                      "tertiary-fixed-dim": "#afc6ff",
+                      "outline-variant": "#c5c6cc",
+                      "surface-container": "#eceef1",
+                      "surface-bright": "#f7f9fc",
+                      "surface-container-highest": "#e0e3e6",
+                      "primary": "#0e1a28",
+                      "surface-dim": "#d8dadd",
+                      "on-secondary-fixed-variant": "#7f2b00",
+                      "primary-container": "#232f3e",
+                      "on-tertiary-container": "#5d92ff",
+                      "on-tertiary-fixed": "#001944",
+                      "inverse-primary": "#bbc7db",
+                      "secondary-fixed-dim": "#ffb599",
+                      "on-error": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed": "#101c2b",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed": "#370e00",
+                      "tertiary-fixed": "#d9e2ff",
+                      "primary-fixed": "#d7e3f7",
+                      "surface-tint": "#535f70",
+                      "on-surface-variant": "#44474c",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#a73a00",
+                      "on-primary-container": "#8a97a9",
+                      "on-secondary": "#ffffff",
+                      "on-surface": "#191c1e",
+                      "surface-container-high": "#e6e8eb",
+                      "inverse-on-surface": "#eff1f4",
+                      "primary-fixed-dim": "#bbc7db",
+                      "on-secondary-container": "#571b00",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-variant": "#e0e3e6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "stack-xs": "4px",
+                      "container-max": "1440px",
+                      "margin-desktop": "24px",
+                      "stack-xl": "48px",
+                      "gutter": "16px",
+                      "stack-lg": "24px",
+                      "stack-md": "16px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "title-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "title-md": ["Inter"]
+              },
+              "fontSize": {
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-lg": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="sticky top-0 z-50 w-full flex flex-col items-center bg-surface-container-lowest shadow-[0px_4px_12px_rgba(0,0,0,0.08)] shadow-sm dark:border-b dark:border-outline-variant docked full-width">
+<div class="w-full max-w-container-max mx-auto px-margin-desktop py-stack-sm flex items-center justify-between">
+<div class="flex items-center gap-stack-lg">
+<a class="font-display-lg text-display-lg text-primary dark:text-primary-fixed tracking-tight" href="#">MarketPlace</a>
+<!-- Desktop Nav Links -->
+<div class="hidden md:flex items-center gap-gutter ml-stack-xl">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Electronics</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Fashion</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Home &amp; Garden</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Groceries</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Sports</a>
+</div>
+</div>
+<div class="flex items-center gap-gutter">
+<!-- Search Bar Placeholder -->
+<div class="hidden md:flex relative w-64 h-[44px]">
+<input class="w-full h-full pl-stack-md pr-stack-xl rounded-full border-outline-variant bg-surface focus:ring-2 focus:ring-tertiary focus:border-tertiary" placeholder="Search products..." type="text">
+<span class="material-symbols-outlined absolute right-stack-sm top-1/2 -translate-y-1/2 text-primary cursor-pointer" data-icon="search">search</span>
+</div>
+<!-- Trailing Icons -->
+<div class="flex items-center gap-stack-sm text-primary dark:text-primary-fixed">
+<button class="p-stack-sm hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200 rounded-full hover:bg-surface-container-high opacity-80 scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<button class="p-stack-sm hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200 rounded-full hover:bg-surface-container-high opacity-80 scale-95 transition-all relative">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<button class="p-stack-sm hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200 rounded-full hover:bg-surface-container-high opacity-80 scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-desktop py-stack-lg">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="flex text-label-md font-label-md text-on-surface-variant mb-stack-lg">
+<ol class="inline-flex items-center space-x-1 md:space-x-3">
+<li class="inline-flex items-center">
+<a class="hover:text-secondary transition-colors" href="#">Home</a>
+</li>
+<li>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-sm mx-1">chevron_right</span>
+<a class="hover:text-secondary transition-colors" href="#">Electronics</a>
+</div>
+</li>
+<li aria-current="page">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-sm mx-1">chevron_right</span>
+<span class="text-on-surface">Premium Noise-Cancelling Headphones</span>
+</div>
+</li>
+</ol>
+</nav>
+<!-- Product Hero Section (Two Column Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-stack-xl">
+<!-- Left Column: Image Gallery -->
+<div class="md:col-span-7 flex flex-col-reverse md:flex-row gap-stack-md">
+<!-- Thumbnails (Vertical on desktop, horizontal on mobile) -->
+<div class="flex md:flex-col gap-stack-sm overflow-x-auto md:overflow-visible no-scrollbar w-full md:w-20 flex-shrink-0">
+<button class="w-16 h-16 md:w-20 md:h-20 rounded-lg border-2 border-secondary overflow-hidden flex-shrink-0 bg-surface-container">
+<img alt="Thumbnail 1" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4bX9RhPP-5hPd3-lB_tFr7l13sGi5kjmaQSIWqgT5dnw_B0UdahG-Qvg1ytdPNM8ftNgjtvVuexEiylXh2D_foue0pP0SIngdEAHDuIr5Q9fpLlMhpwqjjCjH63n1iOaczU1p2OAdU7xsQnw_hUGxtrP9F3GRg33QXr0HhFSYlX4TRLay4uHRZjgM2FfgYvvC4onWN7fMJd82K-u672fDHaxI0b9i_x0v7oGOKzldARVm4P718XnfeKOWhIGqslZ4zzYb9FAxmsw4">
+</button>
+<button class="w-16 h-16 md:w-20 md:h-20 rounded-lg border border-outline-variant hover:border-tertiary overflow-hidden flex-shrink-0 bg-surface-container transition-colors">
+<img alt="Thumbnail 2" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZyA7Uj2flPo5dSWM86ikV6Jxw04A0iqULy7KedFrDTf9k-k2cuh-KyI9o8mL-iBxqeEGaYvAMfCeHEKb7viGHgvtwI580QBYAo5ymM1ly26zum_79EyIoAsPEtnwRbWPZCgI6-BXc8yW_CCgVrRisMPHwCo0JMpVYd8IoTjt_6KHzzfz-MSb7IH-TcU5-O-444T-EdXsx2WbE7XUgJ0muQx63jbyfXOAV3tvA7Fnzs9f8j9LvZc1QT_WS2jYCRbivNgzzJzXsve2y">
+</button>
+<button class="w-16 h-16 md:w-20 md:h-20 rounded-lg border border-outline-variant hover:border-tertiary overflow-hidden flex-shrink-0 bg-surface-container transition-colors">
+<img alt="Thumbnail 3" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL6keBXA7EU8zaqiHTvLVE40pkiZj_CjNdTHZPxMC5eUGFB1Qmvtn6_OY-td6c02VE3tZkSIEy-5sbI3JQpD-L2Xz0J0BLfdHe6AxLOOwMeDi5nodQSVUP2pS63ebK34erkH_rXQIIsPZCSoLQh_JYo2X_5kgS4vEZGCdB9_nanI1v1D8At5z_UZ8f5Ma44SvZJbWvCsNfkp4lOW2Jz-0-meBCQNuAtSmtfJF77PAT6DT1UaRHEkwkclk_vKX_QUe9W7LhAHs77R9P">
+</button>
+<button class="w-16 h-16 md:w-20 md:h-20 rounded-lg border border-outline-variant hover:border-tertiary overflow-hidden flex-shrink-0 bg-surface-container transition-colors">
+<img alt="Thumbnail 4" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1UZUUPfOHRliYX6Xl3hBWHG13G1pBdRWXKjsQESyOM_86j4DJf5e_8T2AsSYnjS7XjuKIO2lVKtllOV_TvNCwsgcpnJEf7nULDKnfhmsHziY85bijsfI8lh3djgOFceKMIB0buhQPNgSFwA3QPzhtWVb_d-Y81K28_IbiSh2yTxfbZpFQYC7PMkC60lZGfkH1FCnZTWHnHtaxWSJxYQbi2AhbQ_K4i9iHv5io5eqJrUa3N_31f2_WD-rUXlERaVp3NhSX4bX7YK1e">
+</button>
+</div>
+<!-- Main Image -->
+<div class="flex-grow bg-surface-container-lowest rounded-xl border border-outline-variant relative overflow-hidden aspect-square md:aspect-auto md:h-[600px] flex items-center justify-center group cursor-zoom-in">
+<img alt="Premium Noise-Cancelling Headphones Main View" class="w-full h-full object-contain p-stack-xl transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAR1LbkZE9m-8wJQ_UBPO5rsWMB_JjyS8IBMu1JdltKP_J2Y5XwvpUAkse7czI0LblEs4ae-jog9HfzslU4jPI1ibjyO1JIQHhgXJsslZKf-vzF2Vx6AbCMt3FUGWukiqA0ZwHzemGE8UdaiO06ltvFGpca8PGbgf4vQrmAhB2vfwvcOCHXmJB2SBphxfAvEjgjTAB11m3N_VFN3cZRy1gUhz_4OWzfGsAMCpJU42xdcc8mrRYX-1rBrzAOVtd658EKjt6KP1Zo3Rbc">
+<!-- Badges -->
+<div class="absolute top-stack-md left-stack-md flex flex-col gap-stack-xs">
+<span class="bg-secondary text-on-secondary font-label-md text-label-md px-2 py-1 rounded-sm uppercase tracking-wider">Best Seller</span>
+<span class="bg-error text-on-error font-label-md text-label-md px-2 py-1 rounded-sm uppercase tracking-wider">20% Off</span>
+</div>
+<!-- Heart/Wishlist Button -->
+<button class="absolute top-stack-md right-stack-md w-10 h-10 bg-surface-container-lowest rounded-full shadow-[0px_4px_12px_rgba(0,0,0,0.08)] flex items-center justify-center text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+</div>
+<!-- Right Column: Product Info & Actions -->
+<div class="md:col-span-5 flex flex-col gap-stack-lg bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant">
+<!-- Title & Brand -->
+<div>
+<a class="text-tertiary font-label-md text-label-md hover:underline mb-stack-xs inline-block" href="#">SONYX</a>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-stack-sm">Premium Wireless Noise-Cancelling Headphones Pro</h1>
+<!-- Ratings -->
+<div class="flex items-center gap-stack-sm">
+<div class="flex text-[#FFC107]">
+<span class="material-symbols-outlined text-lg" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-lg" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-lg" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-lg" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-lg" data-icon="star_half">star_half</span>
+</div>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-secondary underline decoration-dotted" href="#reviews">4.8 (1,245 reviews)</a>
+</div>
+</div>
+<hr class="border-outline-variant">
+<!-- Price -->
+<div>
+<div class="flex items-baseline gap-stack-sm">
+<span class="font-display-lg text-display-lg text-on-surface">$299.99</span>
+<span class="font-headline-md text-headline-md text-outline line-through">$379.99</span>
+</div>
+<p class="text-error font-label-md text-label-md mt-stack-xs">Sale ends in 14h 23m 10s</p>
+</div>
+<!-- Color Selection -->
+<div>
+<h3 class="font-title-md text-title-md text-on-surface mb-stack-sm">Color: <span class="text-on-surface-variant font-normal">Midnight Black</span></h3>
+<div class="flex gap-stack-sm">
+<button aria-label="Midnight Black" class="w-10 h-10 rounded-full bg-[#1a1a1a] border-2 border-secondary shadow-sm ring-2 ring-white"></button>
+<button aria-label="Lunar White" class="w-10 h-10 rounded-full bg-[#e0e0e0] border border-outline-variant hover:border-tertiary shadow-sm"></button>
+<button aria-label="Navy Blue" class="w-10 h-10 rounded-full bg-[#00173f] border border-outline-variant hover:border-tertiary shadow-sm"></button>
+</div>
+</div>
+<!-- Quantity & Actions -->
+<div class="flex flex-col gap-stack-md mt-auto pt-stack-md">
+<div class="flex items-center gap-stack-md">
+<div class="flex items-center border border-outline-variant rounded-lg bg-surface h-[44px] w-32">
+<button class="w-10 h-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-l-lg transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<input class="w-full text-center border-0 bg-transparent p-0 font-body-lg text-body-lg focus:ring-0" max="10" min="1" type="number" value="1">
+<button class="w-10 h-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-r-lg transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<span class="text-on-surface-variant font-label-md text-label-md">Only 12 left in stock!</span>
+</div>
+<div class="flex flex-col sm:flex-row gap-stack-sm w-full">
+<button class="flex-1 h-[44px] bg-tertiary text-on-tertiary font-title-md text-title-md rounded-lg hover:bg-tertiary-container hover:shadow-md transition-all flex items-center justify-center gap-stack-xs">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_cart">shopping_cart</span>
+                            Add to Cart
+                        </button>
+<button class="flex-1 h-[48px] bg-secondary text-on-secondary font-title-lg text-title-lg rounded-lg hover:bg-secondary-container hover:shadow-md transition-all flex items-center justify-center">
+                            Buy Now
+                        </button>
+</div>
+<!-- Trust Signals -->
+<div class="flex items-center justify-between text-on-surface-variant font-label-md text-label-md mt-stack-sm py-stack-sm bg-surface-container-low rounded-lg px-stack-md">
+<div class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">local_shipping</span> Free Shipping</div>
+<div class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">assignment_return</span> 30-Day Returns</div>
+<div class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">verified_user</span> 2-Year Warranty</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Details & Specs Tabs -->
+<div class="mb-stack-xl bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="flex border-b border-outline-variant bg-surface-container-low">
+<button class="flex-1 py-stack-md px-stack-lg font-title-md text-title-md text-tertiary border-b-2 border-tertiary bg-surface-container-lowest text-center">Description</button>
+<button class="flex-1 py-stack-md px-stack-lg font-title-md text-title-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-center transition-colors">Specifications</button>
+<button class="flex-1 py-stack-md px-stack-lg font-title-md text-title-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-center transition-colors">Reviews (1,245)</button>
+</div>
+<div class="p-stack-xl">
+<div class="prose max-w-none text-on-surface font-body-lg text-body-lg">
+<p class="mb-stack-md">Experience audio like never before with the SONYX Premium Wireless Noise-Cancelling Headphones Pro. Engineered for audiophiles and daily commuters alike, these headphones deliver industry-leading noise cancellation, crystal-clear highs, and deep, resonant bass.</p>
+<p class="mb-stack-md">The sleek, ergonomic design ensures all-day comfort, while the advanced battery provides up to 30 hours of continuous playback on a single charge. Whether you're flying across the globe or working in a bustling café, immerse yourself entirely in your music.</p>
+<ul class="list-disc pl-stack-xl mt-stack-md text-on-surface-variant space-y-stack-xs">
+<li>Active Noise Cancellation (ANC) with Adaptive Sound Control</li>
+<li>High-Resolution Audio compatible</li>
+<li>Speak-to-Chat technology automatically pauses music when you speak</li>
+<li>Multipoint connection allows pairing with two Bluetooth devices simultaneously</li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-xl px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto bg-primary-container dark:bg-primary border-t border-outline-variant full-width bottom-0">
+<div class="col-span-1 md:col-span-4 flex flex-col md:flex-row justify-between items-center mb-stack-lg">
+<span class="font-headline-md text-headline-md text-on-primary-container dark:text-on-primary mb-stack-md md:mb-0">MarketPlace</span>
+<div class="flex gap-gutter">
+<a class="text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity font-label-md text-label-md" href="#">About Us</a>
+<a class="text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity font-label-md text-label-md" href="#">Help Center</a>
+<a class="text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity font-label-md text-label-md" href="#">Privacy Policy</a>
+<a class="text-on-primary-container dark:text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity font-label-md text-label-md" href="#">Terms of Service</a>
+</div>
+</div>
+<div class="col-span-1 md:col-span-4 text-center border-t border-surface-tint pt-stack-lg">
+<p class="text-on-primary-container dark:text-on-primary font-body-md text-body-md opacity-60">© 2024 MarketPlace Inc. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

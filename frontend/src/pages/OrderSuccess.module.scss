@@ -1,0 +1,243 @@
+.bgPattern {
+  background-color: #f7f9fc;
+  background-image: radial-gradient(#e0e3e6 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: calc(100vh - 120px); // Subtract navbar/footer height
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: 'Inter', sans-serif;
+}
+
+.successContainer {
+  width: 100%;
+  max-width: 560px;
+  background-color: #ffffff;
+  border: 1px solid #c5c6cc;
+  border-radius: 16px;
+  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.topSection {
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-bottom: 1px solid #e6e8eb;
+  position: relative;
+}
+
+.topBorder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: #fb641b; // secondary orange
+}
+
+.iconCircle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #d7e3f7; // primary-fixed
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.successIcon {
+  font-size: 40px !important;
+  color: #101c2b; // on-primary-fixed
+  animation: drawCheck 0.4s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  clip-path: inset(100% 0 0 0);
+}
+
+.heading {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+  color: #191c1e;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.01em;
+}
+
+.description {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #44474c;
+  max-width: 80%;
+  margin: 0;
+}
+
+.middleSection {
+  padding: 24px;
+  background-color: #f7f9fc;
+}
+
+.summaryTitle {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #191c1e;
+  margin: 0 0 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summaryIcon {
+  font-size: 20px !important;
+  color: #75777c;
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.detailBox {
+  background-color: #ffffff;
+  padding: 16px;
+  border: 1px solid #c5c6cc;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.detailBoxFull {
+  grid-column: 1 / -1;
+  background-color: #ffffff;
+  padding: 16px;
+  border: 1px solid #c5c6cc;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.boxLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: #44474c;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.boxValue {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0e1a28;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shippingIconBox {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #eceef1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shippingIcon {
+  color: #75777c;
+}
+
+.shippingText {
+  display: flex;
+  flex-direction: column;
+}
+
+.shippingLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: #44474c;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.shippingValue {
+  font-size: 16px;
+  font-weight: 600;
+  color: #191c1e;
+}
+
+.bottomSection {
+  padding: 24px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid #e6e8eb;
+}
+
+.primaryBtn {
+  height: 48px;
+  background-color: #fb641b;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #e05310;
+  }
+}
+
+.secondaryBtn {
+  height: 48px;
+  background-color: #f7f9fc;
+  color: #191c1e;
+  border: 1px solid #c5c6cc;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #eceef1;
+  }
+}
+
+@keyframes scaleIn {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes drawCheck {
+  0% { clip-path: inset(100% 0 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}

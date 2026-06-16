@@ -1,0 +1,250 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>User Profile Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#002b68",
+                        "secondary-container": "#fd661d",
+                        "on-tertiary-fixed-variant": "#004299",
+                        "surface-container-low": "#f2f4f7",
+                        "secondary-fixed": "#ffdbce",
+                        "inverse-surface": "#2d3133",
+                        "outline": "#75777c",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#3c4858",
+                        "on-background": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "background": "#f7f9fc",
+                        "tertiary": "#00173f",
+                        "surface": "#f7f9fc",
+                        "tertiary-fixed-dim": "#afc6ff",
+                        "outline-variant": "#c5c6cc",
+                        "surface-container": "#eceef1",
+                        "surface-bright": "#f7f9fc",
+                        "surface-container-highest": "#e0e3e6",
+                        "primary": "#0e1a28",
+                        "surface-dim": "#d8dadd",
+                        "on-secondary-fixed-variant": "#7f2b00",
+                        "primary-container": "#232f3e",
+                        "on-tertiary-container": "#5d92ff",
+                        "on-tertiary-fixed": "#001944",
+                        "inverse-primary": "#bbc7db",
+                        "secondary-fixed-dim": "#ffb599",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#101c2b",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#370e00",
+                        "tertiary-fixed": "#d9e2ff",
+                        "primary-fixed": "#d7e3f7",
+                        "surface-tint": "#535f70",
+                        "on-surface-variant": "#44474c",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#a73a00",
+                        "on-primary-container": "#8a97a9",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "surface-container-high": "#e6e8eb",
+                        "inverse-on-surface": "#eff1f4",
+                        "primary-fixed-dim": "#bbc7db",
+                        "on-secondary-container": "#571b00",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e0e3e6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-xs": "4px",
+                        "container-max": "1440px",
+                        "margin-desktop": "24px",
+                        "stack-xl": "48px",
+                        "gutter": "16px",
+                        "stack-lg": "24px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-lg": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased h-screen flex overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 z-50 w-full flex flex-col items-center bg-surface-container-lowest shadow-[0px_4px_12px_rgba(0,0,0,0.08)]">
+<div class="w-full max-w-container-max mx-auto px-margin-desktop py-stack-md flex items-center justify-between">
+<div class="font-display-lg text-display-lg text-primary tracking-tight">MarketPlace</div>
+<nav class="hidden md:flex items-center space-x-gutter">
+<a class="text-on-surface-variant font-medium hover:text-secondary transition-colors duration-200" href="#">Electronics</a>
+<a class="text-on-surface-variant font-medium hover:text-secondary transition-colors duration-200" href="#">Fashion</a>
+<a class="text-on-surface-variant font-medium hover:text-secondary transition-colors duration-200" href="#">Home &amp; Garden</a>
+<a class="text-on-surface-variant font-medium hover:text-secondary transition-colors duration-200" href="#">Groceries</a>
+<a class="text-on-surface-variant font-medium hover:text-secondary transition-colors duration-200" href="#">Sports</a>
+</nav>
+<div class="flex items-center space-x-stack-md text-primary">
+<button class="hover:text-secondary transition-colors duration-200 opacity-80 scale-95 transition-all">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="hover:text-secondary transition-colors duration-200 opacity-80 scale-95 transition-all">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="text-secondary font-bold border-b-2 border-secondary opacity-80 scale-95 transition-all">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-[88px] w-full max-w-container-max mx-auto h-full">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col w-64 bg-surface-container-low border-r border-outline-variant h-full p-stack-md flex-shrink-0 overflow-y-auto">
+<div class="mb-stack-lg flex items-center space-x-stack-sm">
+<img alt="Profile Avatar" class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a person, used as a profile picture in a user dashboard. The lighting is bright and modern, fitting a corporate e-commerce setting. The person has a friendly, confident expression. The overall style is clean, corporate, and trustworthy, aligning with a high-end platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEEipooMeqio2Nkal8CssHmSo9avVIXZ3AtdXh7hu6kB5aNUA4hTuF1a53bzN6Qzr4Qw0mXEUpx5P9OY-WBxpFBe98EwDzMV69CargIs8blyspVWoMCwL8eGayT8Nkl4sY3vOrbQah7uV97c8mtoPVdFtxUAW0iJMTLoTGqbujqEJ0ri2vOjyM85-GHp-_X7sQyNi0je16ck420_CIsA8p9rOg8tgXa8_61x5jSHiDQKREMRckiE6qdl8ER1yR8_u0JhYZKF1zDaNi">
+<div>
+<h2 class="font-title-md text-title-md text-primary">John Doe</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">john.doe@example.com</p>
+</div>
+</div>
+<nav class="flex flex-col space-y-stack-xs flex-1">
+<a class="flex items-center space-x-stack-sm px-stack-sm py-stack-sm bg-tertiary-container text-on-tertiary-container rounded-lg translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined font-label-lg text-label-lg">person</span>
+<span class="font-label-lg text-label-lg">Profile</span>
+</a>
+<a class="flex items-center space-x-stack-sm px-stack-sm py-stack-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined font-label-lg text-label-lg">shopping_bag</span>
+<span class="font-label-lg text-label-lg">Orders</span>
+</a>
+<a class="flex items-center space-x-stack-sm px-stack-sm py-stack-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined font-label-lg text-label-lg">favorite</span>
+<span class="font-label-lg text-label-lg">Wishlist</span>
+</a>
+<a class="flex items-center space-x-stack-sm px-stack-sm py-stack-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined font-label-lg text-label-lg">home_pin</span>
+<span class="font-label-lg text-label-lg">Address</span>
+</a>
+<a class="flex items-center space-x-stack-sm px-stack-sm py-stack-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined font-label-lg text-label-lg">payment</span>
+<span class="font-label-lg text-label-lg">Payments</span>
+</a>
+</nav>
+<div class="mt-auto pt-stack-md border-t border-outline-variant">
+<button class="flex items-center space-x-stack-sm px-stack-sm py-stack-sm text-error hover:bg-error-container w-full transition-all rounded-lg">
+<span class="material-symbols-outlined font-label-lg text-label-lg">logout</span>
+<span class="font-label-lg text-label-lg">Logout</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-margin-desktop overflow-y-auto bg-surface">
+<div class="max-w-4xl mx-auto space-y-stack-xl">
+<div class="flex items-center justify-between">
+<h1 class="font-headline-lg text-headline-lg text-primary">Profile Details</h1>
+<button class="bg-tertiary text-on-tertiary font-title-md text-title-md px-stack-md h-[44px] rounded-lg hover:bg-on-tertiary-fixed-variant transition-colors flex items-center space-x-stack-xs">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+<span>Edit Profile</span>
+</button>
+</div>
+<!-- Bento Grid Profile Summary -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Main Profile Card -->
+<div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg shadow-sm flex flex-col md:flex-row items-center md:items-start space-y-stack-md md:space-y-0 md:space-x-stack-lg">
+<div class="relative">
+<img alt="Profile Picture" class="w-32 h-32 rounded-full object-cover border-4 border-surface-container-low" data-alt="A larger, detailed headshot of a person, used as the main profile picture on a dashboard. The setting is bright and professional, utilizing a clean light-mode aesthetic with corporate modern styling. The person exudes reliability and trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1qIE7t6NO98zGwGsiWiQrx9Xid5REMN2fcBRxSj4OPJgsjE8-RPC1SjUeJIcA5CslMddYJVSzCPopFfI6n5W1pUzGNtTFvIH0avABQf8Fx98_RVOyBEAHvYr0MsepbPYS0u7ek_W6Rehr6YOMA4G66MaCn-MVzn51m-Nf_6Fl-ThfI6m86VPy88UeJ-aFKw99RDkGuzBF9ohOsSJqFaGDWZg8q8DJthNxT1vk_i3QkmK_BhK-qcbqbVP3-Xer1faRL0qI6Ga1IL9X">
+<button class="absolute bottom-0 right-0 bg-surface-container-lowest border border-outline-variant rounded-full p-stack-xs hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">photo_camera</span>
+</button>
+</div>
+<div class="flex-1 text-center md:text-left space-y-stack-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">John Doe</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Member since Jan 2023</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-sm pt-stack-md">
+<div>
+<span class="block font-label-md text-label-md text-outline">Email Address</span>
+<span class="font-body-md text-body-md text-on-surface">john.doe@example.com</span>
+</div>
+<div>
+<span class="block font-label-md text-label-md text-outline">Phone Number</span>
+<span class="font-body-md text-body-md text-on-surface">+1 (555) 123-4567</span>
+</div>
+<div class="sm:col-span-2">
+<span class="block font-label-md text-label-md text-outline">Date of Birth</span>
+<span class="font-body-md text-body-md text-on-surface">March 15, 1985</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Stats/Info Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg shadow-sm flex flex-col justify-between">
+<div>
+<h3 class="font-title-lg text-title-lg text-primary mb-stack-md">Account Status</h3>
+<div class="flex items-center space-x-stack-sm mb-stack-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium">Verified Buyer</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Your identity has been verified, unlocking premium marketplace features.</p>
+</div>
+<div class="mt-stack-md pt-stack-md border-t border-surface-variant">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-outline">Total Orders</span>
+<span class="font-title-md text-title-md text-primary">42</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Address Section -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg shadow-sm">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="font-title-lg text-title-lg text-primary">Default Address</h3>
+<a class="text-tertiary hover:underline font-label-md text-label-md" href="#">Manage Addresses</a>
+</div>
+<div class="p-stack-md border border-surface-variant rounded-lg bg-surface flex items-start space-x-stack-sm">
+<span class="material-symbols-outlined text-outline mt-1">home_pin</span>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Home</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-stack-xs">
+                                123 Marketplace Ave, Suite 400<br>
+                                Tech City, TC 94016<br>
+                                United States
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
